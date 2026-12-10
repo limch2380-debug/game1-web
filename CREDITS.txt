@@ -1,0 +1,49 @@
+3D 배경 모델 크레딧 — 모두 Sketchfab, CC BY 4.0 (상업 이용 가능, 제작자 표기 필요)
+
+This work is based on "Ancient Ruins Pack" (https://sketchfab.com/3d-models/ancient-ruins-pack-4dad3b80562842f88d6568c5e1c469c2) by Toni García Vilche (https://sketchfab.com/zul_gv) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Medieval braziers l Lights l Enviroment" (https://sketchfab.com/3d-models/medieval-braziers-l-lights-l-enviroment-fc5c7544dd224365b055febee02bb496) by burnedhrum (https://sketchfab.com/burnedhrum) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Broken Medieval column set" (https://sketchfab.com/3d-models/broken-medieval-column-set-962ed874cf9a4db5bc5405584c29b664) by Sousinho (https://sketchfab.com/sousinho) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Cliff" (https://sketchfab.com/3d-models/cliff-082da1166a814c6e9c9e6c1b38159e4e) by DJMaesen (https://sketchfab.com/bumstrum) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Old tree" (https://sketchfab.com/3d-models/old-tree-3cb4d59eb4844dc4802480e9ee53785e) by evolveduk (https://sketchfab.com/evolveduk) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Rockcliff" (https://sketchfab.com/3d-models/rockcliff-3e3b2d1cfda0493da4e1ec150f046c41) by DJMaesen (https://sketchfab.com/bumstrum) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Stone Arch Pillars - Ruins" (https://sketchfab.com/3d-models/stone-arch-pillars-ruins-a1a8e633c9aa40c08b4d2a0631ac61d2) by Unreal Designer (https://sketchfab.com/unrealdesigner.ig) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+This work is based on "Stone Pack" (https://sketchfab.com/3d-models/stone-pack-f3e0a67b9ca243b09119177649f21e17) by ashkan.fancy (https://sketchfab.com/ashkan.fancy) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+
+"Qwantani Dusk 2 (Pure Sky)" HDRI — Poly Haven (https://polyhaven.com/a/qwantani_dusk_2_puresky), CC0
+
+Particle Pack — Kenney (https://kenney.nl/assets/particle-pack), CC0
+
+--- Sound and music (all CC0, from OpenGameArt.org) ---
+"RPG Sound Pack" — artisticdude (https://opengameart.org/content/rpg-sound-pack), CC0
+"50 RPG sound effects" — Kenney (https://opengameart.org/content/50-rpg-sound-effects), CC0
+"80 CC0 creature SFX" — rubberduck (https://opengameart.org/content/80-cc0-creature-sfx), CC0
+"80 CC0 RPG SFX" — rubberduck (https://opengameart.org/content/80-cc0-rpg-sfx), CC0
+"100 CC0 SFX" — rubberduck (https://opengameart.org/content/100-cc0-sfx), CC0
+"Swishes sound pack" (https://opengameart.org/content/swishes-sound-pack), CC0
+"Battle Theme A" — cynicmusic (https://opengameart.org/content/battle-theme-a), used under CC0
+"Mysterious Ambience (song21)" — cynicmusic (https://opengameart.org/content/mysterious-ambience-song21), used under CC0
+"Victory fanfare short" (https://opengameart.org/content/victory-fanfare-short), CC0
+Wind and fire ambience loops: synthesised for this project.
+
+--- Open world (village and field), all CC0 ---
+"Medieval Village MegaKit" — Quaternius (https://opengameart.org/content/medieval-village-megakit), CC0
+"Stylized Nature MegaKit" — Quaternius (https://opengameart.org/content/stylized-nature-megakit), CC0
+"Animal Pack Vol.2" and "Animals Pack" — Quaternius (https://opengameart.org/content/animated-animales-low-poly, https://opengameart.org/content/5-low-poly-animals), CC0
+"Fantasy Town Kit" and "Nature Kit" — Kenney (https://opengameart.org/content/fantasy-town-kit, https://opengameart.org/content/nature-kit), CC0
+"Kloofendal 48d Partly Cloudy (Pure Sky)" HDRI — Poly Haven (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), CC0
+
+assets/weapons/ (greatsword, war hammer, double axe; 3 tiers): KayKit Dungeon Pack 1.0 by Kay Lousberg, CC0 - https://opengameart.org/content/kaykit-dungeon-pack-10
+
+Added 2026-12-05 (sounds):
+- Kenney "Impact Sounds" and "RPG Audio" (CC0, kenney.nl): footsteps (grass, concrete, snow, wood, dirt), punch/soft/plate impacts, knife slices, book pages, leather handling.
+- OpenGameArt CC0 packs already in _dl: "RPG Sound Pack" (sword unsheathe, armor, shade/giant/ogre/monster voices), "80 CC0 creature SFX" (grunts, screams, troll), "swishes" (weapon swings).
+- PixelLab (generated for this game): lightning, arcane bolt, mana shield, heartbeat, quake, seal ignite, quest fanfare, bandage, root vines, kick thump, forest/night/swamp/cave ambience, ice shatter, fire burst, level-up chime, portal, whirlwind, boss roar, town ambience, and the town/battle/boss music tracks.
+- Tripo (generated): greataxe, war hammer, hand axe, red cape.

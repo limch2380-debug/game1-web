@@ -1,0 +1,10 @@
+{
+ "version": "0.1.0",
+ "parts": [
+  "https://github.com/limch2380-debug/game1-web/releases/download/v0.1.0/Giantfall_v0.1.0.zip.001",
+  "https://github.com/limch2380-debug/game1-web/releases/download/v0.1.0/Giantfall_v0.1.0.zip.002"
+ ],
+ "size": 2288898284,
+ "date": "2026-12-10",
+ "notes": "액트 1 시험판 첫 배포\n- 1장 전체: 새벽 마을 ~ 균열의 제단(잠들지 못한 사제)\n- 습격 인카운터, 시작 안내(F1), 레벨 차이 경험치 감소\n- 보스 등장 연출 중 행동 금지, 몬스터 공격 판정 정리"
+}

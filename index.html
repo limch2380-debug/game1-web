@@ -1,245 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>game1</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giantfall 내려받기</title>
+<style>
+  :root {
+    --bg: #0d0b0b; --panel: rgba(26, 21, 19, 0.92); --line: #4a3a26; --gold: #f0c86e; --ember: #e0603a;
+    --text: #ebe1cd; --dim: #a99d88; --btn: #8a3a1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.65; }
 
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
+  /* the swordsman under the chained giant */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; justify-content: flex-start; overflow: hidden;
+    background: url("hero.jpg") center 30% / cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center 40%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 75%),
+                linear-gradient(to bottom, rgba(13,11,11,0) 55%, var(--bg) 100%); }
+  .hero-inner { position: relative; z-index: 1; text-align: left; padding: 0 16px 7vh max(16px, 5vw); }
+  h1 { margin: 0; font-size: clamp(42px, 7vw, 88px); letter-spacing: 10px; color: var(--gold);
+    text-shadow: 0 0 24px rgba(224, 96, 58, 0.55), 0 4px 18px #000; font-weight: 800; }
+  .tag { color: #e9dcc4; font-size: clamp(16px, 2.6vw, 22px); margin-top: 2px; text-shadow: 0 2px 10px #000; }
+  .btn { display: inline-block; margin-top: 26px; padding: 16px 48px; font-size: 22px; font-weight: bold; color: #fff; text-decoration: none;
+    background: linear-gradient(#a3471f, var(--btn)); border: 2px solid #e0a95a; border-radius: 8px;
+    box-shadow: 0 0 26px rgba(224, 96, 58, 0.45); }
+  .btn:hover { filter: brightness(1.15); }
+  .meta { color: #d6c9b0; margin-top: 12px; font-size: 15px; text-shadow: 0 2px 8px #000; }
+  .scroll { display: block; margin-top: 18px; color: var(--dim); text-decoration: none; font-size: 14px; }
 
-#canvas {
-	display: block;
-}
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 60px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 26px; margin: 22px 0; }
+  h2 { margin: 0 0 12px; font-size: 23px; color: var(--gold); }
+  p { margin: 6px 0; }
+  .story p { color: #ddd2bd; font-size: 17px; }
+  .story em { color: var(--ember); font-style: normal; }
 
-#canvas:focus {
-	outline: none;
-}
+  /* the Act 1 map with its places pinned */
+  .map { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #3a2e20; }
+  .map img { display: block; width: 100%; height: auto; }
+  .pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px;
+    font-size: clamp(10px, 1.5vw, 14px); color: #fff; white-space: nowrap; text-shadow: 0 1px 4px #000, 0 0 8px #000; pointer-events: none; }
+  .pin b { display: inline-flex; width: 1.9em; height: 1.9em; align-items: center; justify-content: center; border-radius: 50%;
+    background: rgba(138, 58, 28, 0.92); border: 1px solid #e0a95a; font-size: 0.9em; }
+  .route { display: flex; flex-wrap: wrap; gap: 6px 4px; margin-top: 14px; font-size: 15px; color: #d6c9b0; }
+  .route span { background: #241d19; border: 1px solid #3c3024; border-radius: 4px; padding: 2px 8px; }
+  .route i { color: var(--dim); font-style: normal; align-self: center; }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .notes { white-space: pre-line; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 7px 4px; border-bottom: 1px solid #2c2520; vertical-align: top; }
+  td:first-child { color: var(--gold); white-space: nowrap; width: 160px; }
+  footer { text-align: center; color: #6e6457; font-size: 13px; margin-top: 34px; }
+  @media (max-width: 600px) { td:first-child { width: 110px; white-space: normal; } section { padding: 18px 16px; } .pin span { display: none; } }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>GIANTFALL</h1>
+      <div class="tag">하늘에서 떨어진 검객 · 액트 1 시험판</div>
+      <a class="btn" href="GiantfallLauncher.exe" download>런처 내려받기</a>
+      <div class="meta" id="meta">최신 판 정보를 불러오는 중…</div>
+      <a class="scroll" href="#story">▼ 이야기와 설치 방법</a>
+    </div>
+  </header>
 
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
+  <main>
+    <section class="story" id="story">
+      <h2>이야기</h2>
+      <p>무림의 마지막 결전이 끝나 가던 밤, <em>하늘이 찢어졌다.</em></p>
+      <p>빛과 함께 떨어진 삿갓의 검객. 눈을 떠 보니 거인이 잠든 낯선 땅, 새벽 마을의 성문 앞이었다.
+        백 년 전 거인 왕을 묶은 사슬과 봉인, 그리고 그때 함께 열린 하늘의 균열.</p>
+      <p>돌아갈 길은 균열의 중심, 산 아래 거인의 심장에 있다. 흩어진 내공을 다시 모아 비검을 띄우고,
+        망자와 도깨비가 들끓는 땅을 베어 나가라.</p>
+    </section>
 
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
+    <section>
+      <h2>액트 1 지도</h2>
+      <div class="map">
+        <img src="map_act1.jpg" alt="액트 1 지도 - 새벽 마을에서 균열의 제단까지">
+        <div class="pin" style="left:13%;top:83%"><b>1</b><span>새벽 마을</span></div>
+        <div class="pin" style="left:27%;top:58%"><b>2</b><span>성문 앞 들판</span></div>
+        <div class="pin" style="left:15%;top:22%"><b>3</b><span>도깨비 숲</span></div>
+        <div class="pin" style="left:44%;top:36%"><b>4</b><span>도깨비 굴</span></div>
+        <div class="pin" style="left:51%;top:60%"><b>5</b><span>갈대 마을</span></div>
+        <div class="pin" style="left:62%;top:22%"><b>6</b><span>안개 늪</span></div>
+        <div class="pin" style="left:66%;top:63%"><b>7</b><span>북쪽 무덤가</span></div>
+        <div class="pin" style="left:84%;top:13%"><b>8</b><span>폐허 수도원</span></div>
+        <div class="pin" style="left:82%;top:47%"><b>9</b><span>균열의 제단</span></div>
+      </div>
+      <div class="route">
+        <span>새벽 마을</span><i>›</i><span>성문 앞 들판</span><i>›</i><span>도깨비 숲</span><i>›</i><span>도깨비 굴 · 족장 뭉치</span><i>›</i>
+        <span>갈대 마을 방어전</span><i>›</i><span>안개 늪</span><i>›</i><span>북쪽 무덤가</span><i>›</i><span>폐허 수도원</span><i>›</i>
+        <span>지하 묘지 1~3층</span><i>›</i><span>균열의 제단 · 잠들지 못한 사제</span>
+      </div>
+    </section>
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
+    <section id="install">
+      <h2>설치 방법</h2>
+      <ol>
+        <li>위의 <b>런처 내려받기</b>로 <b>GiantfallLauncher.exe</b>를 받아 실행합니다.</li>
+        <li>Windows가 "알 수 없는 게시자" 경고를 띄우면 <b>추가 정보 → 실행</b>을 누릅니다 (서명하지 않은 시험판입니다).</li>
+        <li>런처에서 <b>설치</b>를 누르면 게임을 받아 설치합니다. 바탕화면에 <b>Giantfall</b> 바로가기가 생깁니다.</li>
+        <li>설치가 끝나면 <b>게임 시작</b>. 다음부터는 바탕화면 바로가기로 런처를 열면 됩니다.</li>
+        <li>새 판이 올라오면 런처에 <b>업데이트</b> 버튼이 나타납니다.</li>
+      </ol>
+    </section>
 
-#status-splash.show-image--false {
-	display: none;
-}
+    <section>
+      <h2>이번 판에서 바뀐 것</h2>
+      <div class="notes" id="notes">-</div>
+    </section>
 
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
+    <section>
+      <h2>기본 조작</h2>
+      <table>
+        <tr><td>좌클릭</td><td>이동 · 몬스터를 누르면 다가가서 공격 (Shift: 제자리 공격)</td></tr>
+        <tr><td>Q W E R · 우클릭</td><td>단축키 칸의 기술을 마우스 쪽으로 사용</td></tr>
+        <tr><td>K · C</td><td>기술 창 · 능력치</td></tr>
+        <tr><td>Space</td><td>구르기 (빨간 예고를 피하기)</td></tr>
+        <tr><td>1 · 2</td><td>생명 물약 · 검기 물약</td></tr>
+        <tr><td>T · Tab · L</td><td>마을 포탈 · 지도 · 퀘스트</td></tr>
+        <tr><td>F1 · Esc</td><td>시작 안내 다시 보기 · 메뉴</td></tr>
+      </table>
+    </section>
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
+    <section>
+      <h2>권장 사양</h2>
+      <ul>
+        <li>Windows 10 / 11 (64비트)</li>
+        <li>그래픽: Vulkan 지원 그래픽 카드 (GTX 1060 / RX 580 이상 권장)</li>
+        <li>저장 공간: 약 <span id="space">수</span> GB (설치 중에는 내려받은 파일까지 잠시 더 필요합니다)</li>
+      </ul>
+    </section>
 
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>#rotate-hint{display:none;position:fixed;inset:0;z-index:9999;background:#120e10;color:#f2d27a;font:600 22px sans-serif;align-items:center;justify-content:center;text-align:center;line-height:1.7}@media (orientation:portrait) and (pointer:coarse){#rotate-hint{display:flex}}</style><script>addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='rotate-hint';d.innerHTML='&#8635;<br>휴대폰을 가로로 돌려주세요';document.body.appendChild(d);});</script>
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		// GitHub Pages(파일 100MB 제한)용: 조각난 pck 를 받아 합친 뒤 엔진에 넘김
-		const PCK_PARTS = ["pck/index.pck.0", "pck/index.pck.1"];
-		const PCK_SIZE = 147259836;
-		const showProgress = function (current, total) {
-			if (current > 0 && total > 0) {
-				statusProgress.value = current;
-				statusProgress.max = total;
-			} else {
-				statusProgress.removeAttribute('value');
-				statusProgress.removeAttribute('max');
-			}
-		};
-		const loadPck = async function () {
-			const buf = new Uint8Array(PCK_SIZE);
-			let off = 0;
-			for (const url of PCK_PARTS) {
-				const res = await fetch(url);
-				if (!res.ok) throw new Error('pck 다운로드 실패: ' + url + ' (' + res.status + ')');
-				const reader = res.body.getReader();
-				for (;;) {
-					const { done, value } = await reader.read();
-					if (done) break;
-					buf.set(value, off);
-					off += value.length;
-					showProgress(off, PCK_SIZE);
-				}
-			}
-			return buf;
-		};
-		engine.config.args = ['--main-pack', 'index.pck'].concat(engine.config.args);
-		loadPck().then(function (buf) {
-			statusProgress.removeAttribute('value');
-			return Promise.all([engine.init('index'), engine.preloadFile(buf, 'index.pck')]);
-		}).then(function () {
-			return engine.start();
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+    <footer>Giantfall 액트 1 시험판 · 크레딧은 <a href="CREDITS.txt" style="color:#a99d88">CREDITS.txt</a></footer>
+  </main>
+<script>
+  fetch("version.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (v) {
+    var gb = (v.size / 1073741824).toFixed(1);
+    document.getElementById("meta").textContent = "최신 판 " + v.version + " · 게임 " + gb + " GB" + (v.date ? " · " + v.date : "");
+    document.getElementById("notes").textContent = v.notes || "-";
+    document.getElementById("space").textContent = Math.ceil(v.size / 1073741824 * 2.2);
+  }).catch(function () {
+    document.getElementById("meta").textContent = "판 정보를 불러오지 못했습니다.";
+  });
+</script>
+</body>
 </html>
-
