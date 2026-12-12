@@ -1,10 +1,10 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "parts": [
-  "https://github.com/limch2380-debug/game1-web/releases/download/v0.1.0/Giantfall_v0.1.0.zip.001",
-  "https://github.com/limch2380-debug/game1-web/releases/download/v0.1.0/Giantfall_v0.1.0.zip.002"
+  "https://github.com/limch2380-debug/game1-web/releases/download/v0.2.0/Giantfall_v0.2.0.zip.001",
+  "https://github.com/limch2380-debug/game1-web/releases/download/v0.2.0/Giantfall_v0.2.0.zip.002"
  ],
- "size": 2288898284,
- "date": "2026-12-10",
- "notes": "액트 1 시험판 첫 배포\n- 1장 전체: 새벽 마을 ~ 균열의 제단(잠들지 못한 사제)\n- 습격 인카운터, 시작 안내(F1), 레벨 차이 경험치 감소\n- 보스 등장 연출 중 행동 금지, 몬스터 공격 판정 정리"
+ "size": 2504064337,
+ "date": "2026-12-12",
+ "notes": "액트 1~4 시험판\n- 액트 2~4 열림: 바람골 교역소 · 설산 피난민 야영지 · 균열 앞 마지막 야영지, 엔드게임 거인의 탑\n- 마을 4곳을 새로 지음 (광장 · NPC 자리 정리), 상인: 더블클릭 판매 · 되사기\n- 보스: 잿불 근위대장 우르각 · 서리 거인 족장 하그론 새 모습, 모든 보스 눈빛\n- 새 몬스터: 균열 변이귀 · 가시등 거인\n- 기본 공격 궤적이 칼날 전체로, 시작 영상 연출 수정, 몬스터 처리 최적화"
 }
